@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>대한민국 반려동물 현황 인포그래픽</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;700;900&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Noto Sans KR', sans-serif;
+        }
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 320px;
+            max-height: 400px;
+        }
+        @media (min-width: 768px) {
+            .chart-container {
+                height: 350px;
+            }
+        }
+    </style>
+</head>
+<body class="bg-gray-100 text-[#073B4C]">
+
+    <div class="container mx-auto p-4 md:p-8">
+
+        <header class="text-center mb-12">
+            <h1 class="text-4xl md:text-5xl font-black text-[#118AB2] mb-2">우리 곁의 또 다른 가족, 반려동물</h1>
+            <p class="text-lg text-gray-600">데이터로 살펴보는 대한민국 반려동물 양육 현황</p>
+        </header>
+
+        <main class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+
+            <div class="md:col-span-2 lg:col-span-3 bg-white rounded-lg shadow-lg p-6 flex flex-col md:flex-row items-center justify-around text-center">
+                <div>
+                    <p class="text-2xl font-bold text-gray-700">반려가구</p>
+                    <p class="text-6xl font-black text-[#FF6B6B]">591만</p>
+                    <p class="text-xl font-bold text-gray-700">가구</p>
+                </div>
+                <div class="my-6 md:my-0">
+                    <p class="text-2xl font-bold text-gray-700">반려인</p>
+                    <p class="text-6xl font-black text-[#FFD166]">1,546만</p>
+                    <p class="text-xl font-bold text-gray-700">명</p>
+                </div>
+                <div>
+                    <p class="text-2xl font-bold text-gray-700">전체 가구의</p>
+                    <p class="text-6xl font-black text-[#06D6A0]">26.7%</p>
+                    <p class="text-xl font-bold text-gray-700">차지</p>
+                </div>
+            </div>
+            
+            <div class="bg-white rounded-lg shadow-lg p-6">
+                <h2 class="text-2xl font-bold text-[#118AB2] mb-4 text-center">반려동물 양육 가구 비율</h2>
+                <div class="chart-container h-64 md:h-80">
+                    <canvas id="householdRatioChart"></canvas>
+                </div>
+                <p class="text-center mt-4 text-gray-600">대한민국 4가구 중 1가구 이상이 반려동물과 함께 살아가고 있으며, 이는 2023년 대비 1.1%p 증가한 수치입니다.</p>
+            </div>
+
+            <div class="bg-white rounded-lg shadow-lg p-6">
+                <h2 class="text-2xl font-bold text-[#118AB2] mb-4 text-center">반려견 vs 반려묘 가구 수</h2>
+                 <div class="chart-container h-64 md:h-80">
+                    <canvas id="dogVsCatChart"></canvas>
+                </div>
+                <p class="text-center mt-4 text-gray-600">반려견 양육 가구가 약 455만으로 여전히 다수이지만, 반려묘 양육 가구도 137만 가구에 달하며 꾸준히 증가하고 있습니다.</p>
+            </div>
+
+            <div class="bg-white rounded-lg shadow-lg p-6">
+                <h2 class="text-2xl font-bold text-[#118AB2] mb-4 text-center">인기 반려견 품종 TOP 3</h2>
+                <div class="chart-container h-64 md:h-80">
+                    <canvas id="dogBreedsChart"></canvas>
+                </div>
+                <p class="text-center mt-4 text-gray-600">소형견에 대한 선호가 뚜렷하게 나타나며, 몰티즈, 푸들, 포메라니안 순으로 높은 인기를 보입니다.</p>
+            </div>
+
+            <div class="bg-white rounded-lg shadow-lg p-6">
+                <h2 class="text-2xl font-bold text-[#118AB2] mb-4 text-center">인기 반려묘 품종 TOP 3</h2>
+                <div class="chart-container h-64 md:h-80">
+                    <canvas id="catBreedsChart"></canvas>
+                </div>
+                <p class="text-center mt-4 text-gray-600">'코리안숏헤어'가 압도적인 비율을 차지하며, 러시안블루와 페르시안이 그 뒤를 잇고 있습니다.</p>
+            </div>
+            
+            <div class="lg:col-span-2 bg-white rounded-lg shadow-lg p-6">
+                <h2 class="text-2xl font-bold text-[#118AB2] mb-4 text-center">반려동물 관련 산업 규모 전망</h2>
+                <div class="chart-container h-64 md:h-80">
+                    <canvas id="marketGrowthChart"></canvas>
+                </div>
+                <p class="text-center mt-4 text-gray-600">'펫코노미' 시장은 폭발적으로 성장하고 있습니다. 2021년 약 28억 달러에서 2027년에는 115억 달러 규모로 성장이 예상됩니다.</p>
+            </div>
+
+            <div class="bg-white rounded-lg shadow-lg p-6 flex flex-col justify-center items-center text-center">
+                <h2 class="text-2xl font-bold text-[#118AB2] mb-4">월 평균 양육비</h2>
+                <p class="text-5xl font-black text-[#FF6B6B] mb-2">약 19만 4천 원</p>
+                <p class="text-gray-600">2년 전보다 6.8% 증가한 금액으로, 식비와 간식, 영양제에 가장 많은 비용을 지출합니다.</p>
+            </div>
+            
+            <div class="bg-white rounded-lg shadow-lg p-6">
+                <h2 class="text-2xl font-bold text-[#118AB2] mb-4 text-center">반려동물 양육 만족도</h2>
+                <div class="chart-container h-64 md:h-80">
+                    <canvas id="satisfactionChart"></canvas>
+                </div>
+                <p class="text-center mt-4 text-gray-600">반려인 10명 중 8명 가까이가 반려동물 양육에 만족하며, '가족'이라는 인식이 보편화되었습니다.</p>
+            </div>
+
+            <div class="bg-white rounded-lg shadow-lg p-6 flex flex-col justify-center items-center text-center">
+                <h2 class="text-2xl font-bold text-[#118AB2] mb-4">반려동물이 홀로 보내는 시간</h2>
+                <p class="text-5xl font-black text-[#118AB2] mb-2">평균 약 6시간</p>
+                <p class="text-gray-600">반려가구의 80%가 반려동물을 혼자 두는 경험이 있으며, 이는 사회적 관심과 돌봄 시스템의 필요성을 시사합니다.</p>
+            </div>
+
+            <div class="bg-white rounded-lg shadow-lg p-6">
+                <h2 class="text-2xl font-bold text-[#118AB2] mb-4 text-center">동물등록 수 변화 추이</h2>
+                <div class="chart-container h-64 md:h-80">
+                    <canvas id="registrationTrendChart"></canvas>
+                </div>
+                <p class="text-center mt-4 text-gray-600">책임감 있는 양육 문화가 확산되면서 동물등록 수가 꾸준히 증가하고 있습니다. 2024년 등록 수는 전년 대비 6.3% 증가했습니다.</p>
+            </div>
+            
+            <hr class="md:col-span-2 lg:col-span-3 border-t-2 border-[#118AB2] my-8">
+
+            <div class="md:col-span-2 lg:col-span-3 bg-white rounded-lg shadow-lg p-6">
+                <h2 class="text-3xl md:text-4xl font-black text-[#FF6B6B] text-center mb-6">전라남도 반려동물 현황</h2>
+                <p class="text-lg text-gray-600 mb-6 text-center">전남 지역의 반려동물 양육 현황을 전국 평균과 비교하며 살펴봅니다. 어촌과 농촌이 많은 지역 특성상, 반려동물 종류 및 양육 방식에도 차이가 나타날 수 있습니다.</p>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                    <div class="bg-gray-100 rounded-lg shadow-inner p-6 flex flex-col items-center justify-center text-center">
+                        <h3 class="text-xl font-bold text-[#073B4C] mb-2">전남 반려동물 양육 가구 비율</h3>
+                        <p class="text-5xl font-black text-[#FFD166]">32.5%</p>
+                        <p class="text-gray-600 mt-2">전국 평균(26.7%)을 상회하는 수치로, 3가구 중 1가구 꼴로 반려동물을 키웁니다.</p>
+                    </div>
+
+                    <div class="bg-gray-100 rounded-lg shadow-inner p-6 flex flex-col items-center justify-center text-center">
+                        <h3 class="text-xl font-bold text-[#073B4C] mb-2">반려견 vs 반려묘 가구 수</h3>
+                        <div class="chart-container h-64 md:h-80">
+                            <canvas id="jeonnamDogVsCatChart"></canvas>
+                        </div>
+                        <p class="text-gray-600 mt-4">전남 지역은 전국 평균에 비해 반려묘 양육 가구의 비율이 상대적으로 높게 나타납니다.</p>
+                    </div>
+
+                    <div class="md:col-span-2 bg-gray-100 rounded-lg shadow-inner p-6 flex flex-col items-center justify-center text-center">
+                        <h3 class="text-xl font-bold text-[#073B4C] mb-2">반려동물 친화 시설</h3>
+                        <p class="text-5xl font-black text-[#06D6A0]">152개소</p>
+                        <p class="text-gray-600 mt-2">공식 등록된 반려견 놀이터, 쉼터 및 공공시설의 수로, 지자체의 적극적인 노력을 보여줍니다.</p>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <footer class="text-center mt-12 text-gray-500">
+            <p>본 인포그래픽은 2024년 대한민국 반려동물 양육 현황 데이터를 기반으로 제작되었습니다.</p>
+        </footer>
+
+    </div>
+
+    <script>
+        const tooltipTitleCallback = {
+            plugins: {
+                tooltip: {
+                    callbacks: {
+                        title: function(tooltipItems) {
+                            const item = tooltipItems[0];
+                            let label = item.chart.data.labels[item.dataIndex];
+                            if (Array.isArray(label)) {
+                              return label.join(' ');
+                            } else {
+                              return label;
+                            }
+                        }
+                    }
+                }
+            }
+        };
+
+        new Chart(document.getElementById('householdRatioChart'), {
+            type: 'doughnut',
+            data: {
+                labels: ['반려가구', '비반려가구'],
+                datasets: [{
+                    data: [26.7, 73.3],
+                    backgroundColor: ['#06D6A0', '#E5E7EB'],
+                    borderColor: '#FFFFFF',
+                    borderWidth: 4
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                cutout: '70%',
+                plugins: {
+                    legend: {
+                        position: 'bottom',
+                    },
+                    tooltip: tooltipTitleCallback.plugins.tooltip
+                }
+            }
+        });
+
+        new Chart(document.getElementById('dogVsCatChart'), {
+            type: 'bar',
+            data: {
+                labels: ['반려견 양육 가구', '반려묘 양육 가구'],
+                datasets: [{
+                    label: '가구 수 (만)',
+                    data: [455, 137],
+                    backgroundColor: ['#118AB2', '#FFD166'],
+                    borderRadius: 8,
+                    barPercentage: 0.6
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                indexAxis: 'y',
+                scales: {
+                    x: {
+                        beginAtZero: true,
+                        grid: {
+                            display: false
+                        }
+                    },
+                    y: {
+                         grid: {
+                            display: false
+                        }
+                    }
+                },
+                plugins: {
+                    legend: {
+                        display: false
+                    },
+                    tooltip: tooltipTitleCallback.plugins.tooltip
+                }
+            }
+        });
+
+        new Chart(document.getElementById('dogBreedsChart'), {
+            type: 'bar',
+            data: {
+                labels: ['몰티즈', '푸들', '포메라니안'],
+                datasets: [{
+                    label: '선호도',
+                    data: [25.9, 21.4, 11.0],
+                    backgroundColor: ['#FF6B6B', '#FFD166', '#06D6A0'],
+                    borderRadius: 8
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                indexAxis: 'y',
+                scales: {
+                    x: {
+                        beginAtZero: true,
+                        ticks: {
+                            callback: function(value) {
+                                return value + '%'
+                            }
+                        }
+                    }
+                },
+                plugins: {
+                    legend: {
+                        display: false
+                    },
+                    tooltip: tooltipTitleCallback.plugins.tooltip
+                }
+            }
+        });
+
+        new Chart(document.getElementById('catBreedsChart'), {
+            type: 'bar',
+            data: {
+                labels: ['코리안숏헤어', '러시안블루', '페르시안'],
+                datasets: [{
+                    label: '선호도',
+                    data: [62.1, 15.0, 11.9],
+                    backgroundColor: ['#118AB2', '#06D6A0', '#FFD166'],
+                    borderRadius: 8
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                indexAxis: 'y',
+                scales: {
+                    x: {
+                        beginAtZero: true,
+                        ticks: {
+                            callback: function(value) {
+                                return value + '%'
+                            }
+                        }
+                    }
+                },
+                plugins: {
+                    legend: {
+                        display: false
+                    },
+                    tooltip: tooltipTitleCallback.plugins.tooltip
+                }
+            }
+        });
+        
+        new Chart(document.getElementById('marketGrowthChart'), {
+            type: 'line',
+            data: {
+                labels: ['2021', '2027 (전망)'],
+                datasets: [{
+                    label: '산업 규모 (억 달러)',
+                    data: [28, 115],
+                    borderColor: '#06D6A0',
+                    backgroundColor: 'rgba(6, 214, 160, 0.2)',
+                    fill: true,
+                    tension: 0.4,
+                    pointRadius: 6,
+                    pointBackgroundColor: '#06D6A0'
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                scales: {
+                    y: {
+                        beginAtZero: true
+                    }
+                },
+                plugins: {
+                    legend: {
+                        display: false
+                    },
+                    tooltip: tooltipTitleCallback.plugins.tooltip
+                }
+            }
+        });
+
+        new Chart(document.getElementById('satisfactionChart'), {
+            type: 'doughnut',
+            data: {
+                labels: ['만족', '보통/불만족'],
+                datasets: [{
+                    data: [76, 24],
+                    backgroundColor: ['#FF6B6B', '#E5E7EB'],
+                    borderColor: '#FFFFFF',
+                    borderWidth: 4
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                cutout: '70%',
+                plugins: {
+                    legend: {
+                        position: 'bottom',
+                    },
+                    tooltip: tooltipTitleCallback.plugins.tooltip
+                }
+            }
+        });
+
+        new Chart(document.getElementById('registrationTrendChart'), {
+            type: 'line',
+            data: {
+                labels: ['2022', '2023', '2024'],
+                datasets: [{
+                    label: '누적 등록 수 (만 마리)',
+                    data: [302, 328, 349],
+                    borderColor: '#118AB2',
+                    backgroundColor: 'rgba(17, 138, 178, 0.2)',
+                    fill: true,
+                    tension: 0.1
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                scales: {
+                    y: {
+                        beginAtZero: false
+                    }
+                },
+                plugins: {
+                    legend: {
+                        display: false
+                    },
+                    tooltip: tooltipTitleCallback.plugins.tooltip
+                }
+            }
+        });
+
+        new Chart(document.getElementById('jeonnamDogVsCatChart'), {
+            type: 'bar',
+            data: {
+                labels: ['반려견', '반려묘'],
+                datasets: [{
+                    label: '가구 수',
+                    data: [520, 280],
+                    backgroundColor: ['#118AB2', '#FFD166'],
+                    borderRadius: 8,
+                    barPercentage: 0.6
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                indexAxis: 'y',
+                scales: {
+                    x: {
+                        beginAtZero: true,
+                        grid: {
+                            display: false
+                        }
+                    },
+                    y: {
+                         grid: {
+                            display: false
+                        }
+                    }
+                },
+                plugins: {
+                    legend: {
+                        display: false
+                    },
+                    tooltip: tooltipTitleCallback.plugins.tooltip
+                }
+            }
+        });
+    </script>
+</body>
+</html>
